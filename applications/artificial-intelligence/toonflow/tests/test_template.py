@@ -28,6 +28,8 @@ def values():
     result = {name: prop['default'] for name, prop in meta['Parameters']['properties'].items() if 'default' in prop}
     result.update({
         'TOONFLOW_AUTH_PASSWORD': 'local-test-password-1234',
+        'TOONFLOW_MODEL_API_KEY': '',
+        'TOONFLOW_MEDIA_APIMART_API_KEY': '',
         'POLEFS_VOLUME': 'bjpdc-polefs/toonflow/test',
     })
     return result

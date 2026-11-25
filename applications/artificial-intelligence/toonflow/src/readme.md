@@ -1,6 +1,6 @@
 # Toonflow AppMkt 适配
 
-Toonflow v2.0.10 是一个开源 AI 短剧、漫剧和视频创作平台。本模板使用单个 FC 自定义容器、Basic Auth 和 Polefs 保存服务器工作区数据。
+Toonflow v2.0.10 是一个开源 AI 短剧、漫剧和视频创作平台。本模板使用单个 FC 自定义容器、Basic Auth 和 Polefs 保存服务器工作区数据；模型参数可在首次启动时注入。
 
 ## 运行边界
 
@@ -15,4 +15,10 @@ Toonflow v2.0.10 是一个开源 AI 短剧、漫剧和视频创作平台。本�
 - `TOONFLOW_AUTH_PASSWORD`：至少 16 位的 Secret 密码。
 - `POLEFS_VOLUME`：持久化卷名称。
 
-模型和媒体供应商由 Toonflow 页面写入持久化设置；真实模型调用需由部署者在运行环境中单独验证。模板不写入模型 Key。
+## 模型配置
+
+首次启动可以填写 `TOONFLOW_MODEL_API_URL`、`TOONFLOW_MODEL_API_KEY`、`TOONFLOW_MODEL_NAME` 和可选的 `TOONFLOW_MODEL_PROTOCOL`，应用会把它们写入 Toonflow 的语言模型供应商设置。三项核心参数必须同时填写；全部留空时，部署后仍可在页面配置。
+
+可选的 `TOONFLOW_MEDIA_APIMART_API_KEY` 与 `TOONFLOW_MEDIA_APIMART_REGION` 会初始化内置 APIMart 媒体供应商。图片和视频模型目录来自 Toonflow 内置供应商，具体模型在节点中选择。
+
+初始化按域只执行一次：已有用户供应商配置不会被覆盖，重启不会重复写入。模型 Key 通过 Secret 参数注入，不写入镜像或模板默认值。真实模型调用需由部署者在运行环境中单独验证。

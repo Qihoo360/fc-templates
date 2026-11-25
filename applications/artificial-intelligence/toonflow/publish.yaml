@@ -91,6 +91,67 @@ Parameters:
       x-random: true
       x-formitem:
         type: input
+    TOONFLOW_MODEL_API_URL:
+      title: 语言模型 API 地址
+      type: string
+      default: ""
+      description: 首次启动写入 Toonflow 语言模型供应商的 OpenAI 兼容或 Anthropic API 基础地址；留空则部署后在页面配置。
+      x-cate: applicationCate
+      x-label: 模型配置
+      x-placeholder: https://api.example.com/v1
+      x-formitem:
+        type: input
+    TOONFLOW_MODEL_API_KEY:
+      title: 语言模型 API Key
+      type: secret
+      description: 首次启动写入语言模型供应商；留空则不注入。
+      x-cate: applicationCate
+      x-label: 模型配置
+      x-formitem:
+        type: input
+    TOONFLOW_MODEL_NAME:
+      title: 语言模型 ID
+      type: string
+      default: ""
+      description: 语言模型供应商中的模型 ID；与 API 地址和 Key 同时填写。
+      x-cate: applicationCate
+      x-label: 模型配置
+      x-placeholder: 请输入模型 ID，例如 gpt-4o-mini
+      x-formitem:
+        type: input
+    TOONFLOW_MODEL_PROTOCOL:
+      title: 语言模型协议
+      type: string
+      default: openai-completions
+      enum:
+        - openai-completions
+        - openai-responses
+        - anthropic-messages
+      description: 语言模型 API 协议；默认使用 OpenAI Chat Completions 兼容协议。
+      x-cate: applicationCate
+      x-label: 模型配置
+      x-formitem:
+        type: select
+    TOONFLOW_MEDIA_APIMART_API_KEY:
+      title: APIMart 媒体 API Key
+      type: secret
+      description: 可选。首次启动写入 APIMart 图片/视频供应商；留空则部署后在媒体模型设置中配置。
+      x-cate: applicationCate
+      x-label: 媒体模型配置
+      x-formitem:
+        type: input
+    TOONFLOW_MEDIA_APIMART_REGION:
+      title: APIMart 请求地区
+      type: string
+      default: "1"
+      enum:
+        - "1"
+        - "2"
+      description: APIMart 请求地区，1 为国内，2 为海外；与媒体 API Key 一起生效。
+      x-cate: applicationCate
+      x-label: 媒体模型配置
+      x-formitem:
+        type: select
     FileStorage:
       title: 文件存储类型
       type: string
