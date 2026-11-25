@@ -28,15 +28,16 @@ def values():
     result = {name: prop['default'] for name, prop in meta['Parameters']['properties'].items() if 'default' in prop}
     result.update({
         'TOONFLOW_AUTH_PASSWORD': 'local-test-password-1234',
-        'TOONFLOW_MODEL_API_KEY': '',
+        'OPENAI_API_KEY': '',
         'TOONFLOW_MEDIA_APIMART_API_KEY': '',
         'POLEFS_VOLUME': 'bjpdc-polefs/toonflow/test',
     })
     return result
 
 
-def render():
+def render(overrides=None):
     env = values()
+    env.update(overrides or {})
     text = (ROOT / 'src/s.yaml').read_text(encoding='utf-8')
     def substitute(match):
         key = match[1].strip()
@@ -75,6 +76,37 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(env['TOONFLOW_DATA_DIR'], '/data/toonflow')
         self.assertEqual(env['TOONFLOW_AUTH_REQUIRED'], 'true')
         self.assertEqual(env['TOONFLOW_AUTH_PASSWORD'], '${vars.AUTH_PASSWORD}')
+
+    def test_standard_model_inputs_map_to_container(self):
+        mapping = {
+            'OPENAI_URL': 'TOONFLOW_MODEL_API_URL',
+            'OPENAI_MODELNAME': 'TOONFLOW_MODEL_NAME',
+            'OPENAI_API_KEY': 'TOONFLOW_MODEL_API_KEY',
+        }
+        properties = publish()['Parameters']['properties']
+        required = publish()['Parameters'].get('required', [])
+        for platform_name, container_name in mapping.items():
+            self.assertIn(platform_name, properties)
+            self.assertNotIn(container_name, properties)
+            self.assertNotIn(platform_name, required)
+        self.assertEqual(properties['OPENAI_API_KEY']['type'], 'secret')
+        self.assertNotIn('default', properties['OPENAI_API_KEY'])
+        cases = [
+            {'OPENAI_URL': 'https://model.example.invalid/v1',
+             'OPENAI_MODELNAME': 'mapping-test-model',
+             'OPENAI_API_KEY': 'synthetic-test-key'},
+            dict.fromkeys(mapping, ''),
+        ]
+        for inputs in cases:
+            with self.subTest(configured=bool(inputs['OPENAI_URL'])):
+                doc = render(inputs)
+                env = doc['resources']['toonflow']['props']['environmentVariables']
+                for platform_name, container_name in mapping.items():
+                    reference = env[container_name]
+                    self.assertRegex(reference, r'^\$\{vars\.[A-Za-z0-9_]+\}$')
+                    variable = reference[len('${vars.'):-1]
+                    self.assertEqual(doc['vars'][variable], inputs[platform_name])
+                self.assertEqual(env['TOONFLOW_MODEL_PROTOCOL'], '${vars.MODEL_PROTOCOL}')
 
     def test_logo_exists(self):
         self.assertTrue((ROOT / 'logo.png').is_file())

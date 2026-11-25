@@ -12,7 +12,6 @@ Description: Toonflow 开源 AI 短剧、漫剧与视频创作平台，提供 We
 HomePage: https://github.com/HBAI-Ltd/Toonflow-app
 Tags:
   - AI
-  - Video
   - Custom Runtime
 Category: 人工智能
 Service:
@@ -91,7 +90,7 @@ Parameters:
       x-random: true
       x-formitem:
         type: input
-    TOONFLOW_MODEL_API_URL:
+    OPENAI_URL:
       title: 语言模型 API 地址
       type: string
       default: ""
@@ -101,7 +100,7 @@ Parameters:
       x-placeholder: https://api.example.com/v1
       x-formitem:
         type: input
-    TOONFLOW_MODEL_API_KEY:
+    OPENAI_API_KEY:
       title: 语言模型 API Key
       type: secret
       description: 首次启动写入语言模型供应商；留空则不注入。
@@ -109,7 +108,7 @@ Parameters:
       x-label: 模型配置
       x-formitem:
         type: input
-    TOONFLOW_MODEL_NAME:
+    OPENAI_MODELNAME:
       title: 语言模型 ID
       type: string
       default: ""

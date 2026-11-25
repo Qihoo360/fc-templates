@@ -17,7 +17,17 @@ Toonflow v2.0.10 是一个开源 AI 短剧、漫剧和视频创作平台。本�
 
 ## 模型配置
 
-首次启动可以填写 `TOONFLOW_MODEL_API_URL`、`TOONFLOW_MODEL_API_KEY`、`TOONFLOW_MODEL_NAME` 和可选的 `TOONFLOW_MODEL_PROTOCOL`，应用会把它们写入 Toonflow 的语言模型供应商设置。三项核心参数必须同时填写；全部留空时，部署后仍可在页面配置。
+首次启动可以填写平台参数 `OPENAI_URL`、`OPENAI_API_KEY`、`OPENAI_MODELNAME` 和可选的 `TOONFLOW_MODEL_PROTOCOL`，应用会把它们写入 Toonflow 的语言模型供应商设置。三项核心参数必须同时填写；全部留空时，部署后仍可在页面配置。
+
+`s.yaml` 负责平台参数与容器环境变量之间的显式映射；应用初始化代码再将它们转换成 `settings.customProviders`：
+
+| 市场参数 | 容器环境变量 | Toonflow 配置 |
+|---|---|---|
+| `OPENAI_URL` | `TOONFLOW_MODEL_API_URL` | `customProviders[].apiUrl` |
+| `OPENAI_MODELNAME` | `TOONFLOW_MODEL_NAME` | `customProviders[].models[0].id/label` |
+| `OPENAI_API_KEY`（Secret） | `TOONFLOW_MODEL_API_KEY` | `customProviders[].apiKey` |
+
+市场输入不再使用这三个 `TOONFLOW_MODEL_*` 名称；本地直接启动镜像时仍使用容器环境变量。`TOONFLOW_MODEL_PROTOCOL` 保持为可选参数，默认 `openai-completions`。
 
 可选的 `TOONFLOW_MEDIA_APIMART_API_KEY` 与 `TOONFLOW_MEDIA_APIMART_REGION` 会初始化内置 APIMart 媒体供应商。图片和视频模型目录来自 Toonflow 内置供应商，具体模型在节点中选择。
 
