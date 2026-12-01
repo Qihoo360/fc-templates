@@ -4,26 +4,258 @@
   "type": "object",
   "definitions": {
     "ExtendType": {
-      "allOf": [
+      "anyOf": [
         {
+          "type": "string",
           "enum": [
-            "secret",
-            "array",
-            "boolean",
-            "integer",
             "null",
-            "number",
+            "boolean",
             "object",
-            "string"
+            "array",
+            "number",
+            "integer",
+            "string",
+            "secret"
           ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "null",
+              "boolean",
+              "object",
+              "array",
+              "number",
+              "integer",
+              "string",
+              "secret"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       ]
+    },
+    "JSONSchema": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$id": {
+              "type": "string",
+              "format": "uri-reference"
+            },
+            "$schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "$ref": {
+              "type": "string",
+              "format": "uri-reference"
+            },
+            "$comment": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "default": {},
+            "readOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "writeOnly": {
+              "type": "boolean",
+              "default": false
+            },
+            "examples": {
+              "type": "array"
+            },
+            "multipleOf": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number"
+            },
+            "exclusiveMaximum": {
+              "type": "number"
+            },
+            "minimum": {
+              "type": "number"
+            },
+            "exclusiveMinimum": {
+              "type": "number"
+            },
+            "maxLength": {
+              "$ref": "#/definitions/NonNegativeInteger"
+            },
+            "minLength": {
+              "$ref": "#/definitions/NonNegativeIntegerDefault0"
+            },
+            "pattern": {
+              "type": "string",
+              "format": "regex"
+            },
+            "additionalItems": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/JSONSchema"
+                },
+                {
+                  "$ref": "#/definitions/SchemaArray"
+                }
+              ]
+            },
+            "maxItems": {
+              "$ref": "#/definitions/NonNegativeInteger"
+            },
+            "minItems": {
+              "$ref": "#/definitions/NonNegativeIntegerDefault0"
+            },
+            "uniqueItems": {
+              "type": "boolean",
+              "default": false
+            },
+            "contains": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "maxProperties": {
+              "$ref": "#/definitions/NonNegativeInteger"
+            },
+            "minProperties": {
+              "$ref": "#/definitions/NonNegativeIntegerDefault0"
+            },
+            "required": {
+              "$ref": "#/definitions/StringArray"
+            },
+            "additionalProperties": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "definitions": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/JSONSchema"
+              },
+              "default": {}
+            },
+            "properties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/JSONSchema"
+              },
+              "default": {}
+            },
+            "patternProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/JSONSchema"
+              },
+              "default": {}
+            },
+            "dependencies": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/JSONSchema"
+                  },
+                  {
+                    "$ref": "#/definitions/StringArray"
+                  }
+                ]
+              }
+            },
+            "propertyNames": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "const": {},
+            "enum": {
+              "type": "array"
+            },
+            "type": {
+              "$ref": "#/definitions/ExtendType"
+            },
+            "format": {
+              "type": "string"
+            },
+            "contentMediaType": {
+              "type": "string"
+            },
+            "contentEncoding": {
+              "type": "string"
+            },
+            "if": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "then": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "else": {
+              "$ref": "#/definitions/JSONSchema"
+            },
+            "allOf": {
+              "$ref": "#/definitions/SchemaArray"
+            },
+            "anyOf": {
+              "$ref": "#/definitions/SchemaArray"
+            },
+            "oneOf": {
+              "$ref": "#/definitions/SchemaArray"
+            },
+            "not": {
+              "$ref": "#/definitions/JSONSchema"
+            }
+          }
+        }
+      ]
+    },
+    "SchemaArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/JSONSchema"
+      }
+    },
+    "NonNegativeInteger": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "NonNegativeIntegerDefault0": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/NonNegativeInteger"
+        }
+      ],
+      "default": 0
+    },
+    "StringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
     },
     "ParameterProperties": {
       "type": "object",
       "patternProperties": {
         "^[a-zA-Z0-9-_]+$": {
           "allOf": [
+            {
+              "$ref": "#/definitions/JSONSchema"
+            },
             {
               "type": "object",
               "properties": {
@@ -43,7 +275,7 @@
                 },
                 "x-restype": {
                   "type": "string",
-                  "description": "资源类型；",
+                  "description": "资源类型",
                   "enum": [
                     "openai",
                     "mysql",
@@ -72,15 +304,15 @@
                   "description": "参数输入类型；比如：输入、单选菜单",
                   "properties": {
                     "type": {
-                      "enum": ["input", "select"]
+                      "enum": ["input", "select", "switch"]
                     }
                   },
-                  "examples": [{ "type": "input" }, { "type": "select" }]
+                  "examples": [
+                    {"type": "input"},
+                    {"type": "select"}
+                  ]
                 }
               }
-            },
-            {
-              "$ref": "http://json-schema.org/draft-07/schema#"
             }
           ]
         }
@@ -89,6 +321,7 @@
     "Parameters": {
       "allOf": [
         {
+          "type": "object",
           "properties": {
             "properties": {
               "$ref": "#/definitions/ParameterProperties"
@@ -96,7 +329,7 @@
           }
         },
         {
-          "$ref": "http://json-schema.org/draft-07/schema#"
+          "$ref": "#/definitions/JSONSchema"
         }
       ]
     }
