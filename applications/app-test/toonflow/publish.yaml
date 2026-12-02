@@ -31,17 +31,42 @@ Parameters:
       title: 部署区域
       type: string
       default: beijing
+      description: 应用将部署到所选择的区域
+      enum:
+      - beijing
+      - test-2
+      - test-3
+      - test-5
+      - test-6
       x-cate: resourceCate
+      x-reaction-properties:
+      - POLEFS_VOLUME
+      x-formitem:
+        type: select
+
     FunctionName:
       title: 函数名
       type: string
       default: toonflow-${default-suffix}
+      pattern: "^[a-z][a-z0-9-]{3,40}$"
+      description: 名称只能包含小写字母、数字中划线。不能以数字、中划线开头，过滤空格。长度在 3-40 之间。
+      x-placeholder: 请输入函数名
       x-cate: resourceCate
+      x-formitem:
+        type: input
+      x-hidden: true
+
     Description:
       title: 函数描述
       type: string
-      default: Toonflow AI 创作平台
+      default: "Toonflow AI 创作平台"
+      pattern: ".{0,255}$"
+      description: 最大长度为 255 个字符
+      x-placeholder: 请输入函数描述
       x-cate: resourceCate
+      x-formitem:
+        type: input
+      x-hidden: true
     TOONFLOW_MULTI_TENANT_ADMIN_USERNAME:
       title: 管理员用户名
       type: string
