@@ -92,7 +92,7 @@ Parameters:
       description: 文件存储类型
       enum:
       - Polefs
-      x-cate: resourceCate
+      x-cate: applicationCate
       x-label: 文件存储
       x-restype: polefs
       x-formitem:
@@ -102,7 +102,7 @@ Parameters:
       type: string
       description: |
         保存应用数据的文件存储，如：'bjpdc-polefs/app/data'；注：复用存储时需要注意数据覆盖的问题
-      x-cate: resourceCate
+      x-cate: applicationCate
       x-label: 文件存储
       x-restype: polefs
       x-placeholder: POLEFS 存储卷
@@ -118,7 +118,7 @@ Parameters:
       default: 50
       description: |
         存储卷容量，单位 GB；注：创建新的存储卷时需要指定容量大小，复用存储卷时该配置项不生效
-      x-cate: resourceCate
+      x-cate: applicationCate
       x-label: 文件存储
       x-restype: polefs
       x-placeholder: POLEFS 存储卷
@@ -130,15 +130,15 @@ Parameters:
       type: string
       default: ""
       description: ""
-      x-cate: resourceCate
+      x-cate: applicationCate
       x-label: 文件存储
       x-restype: polefs
       x-placeholder: 函数创建挂载卷的用户
       x-hidden: true
 PropertyDescription:
-  resourceCate:
-    title: "资源创建配置"
-    description: ""
   applicationCate:
     title: "应用配置"
     description: "管理员账号、大语言模型与文件存储参数。大语言模型支持自动分配与手动绑定（OPENAI 三元组），文件存储支持自动分配与手动绑定（Polefs）。"
+  resourceCate:
+    title: "资源创建配置"
+    description: "部署区域、函数名与函数描述。"
