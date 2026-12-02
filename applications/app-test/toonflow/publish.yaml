@@ -22,7 +22,9 @@ Parameters:
     - OPENAI_URL
     - OPENAI_MODELNAME
     - OPENAI_API_KEY
+    - FileStorage
     - POLEFS_VOLUME
+    - POLEFS_VOLUME_CAPACITY
     - POLEFS_VOLUME_CREATE_USER
   properties:
     region:
@@ -84,15 +86,55 @@ Parameters:
       title: MySQL 多租户加密密钥
       type: secret
       x-cate: applicationCate
-    POLEFS_VOLUME:
-      title: 持久化卷
+    FileStorage:
       type: string
+      default: Polefs
+      description: 文件存储类型
+      enum:
+      - Polefs
+      x-cate: resourceCate
+      x-label: 文件存储
       x-restype: polefs
-      x-cate: resourceCate
-    POLEFS_VOLUME_CREATE_USER:
-      title: 挂载用户
+      x-formitem:
+        type: select
+
+    POLEFS_VOLUME:
       type: string
+      description: |
+        保存应用数据的文件存储，如：'bjpdc-polefs/app/data'；注：复用存储时需要注意数据覆盖的问题
       x-cate: resourceCate
+      x-label: 文件存储
+      x-restype: polefs
+      x-placeholder: POLEFS 存储卷
+      x-api-uri: /resources/polefs/volumes
+      x-extends-value:
+        create_username: POLEFS_VOLUME_CREATE_USER
+      x-formitem:
+        type: input
+        name: volume_unique_name
+
+    POLEFS_VOLUME_CAPACITY:
+      type: integer
+      default: 50
+      description: |
+        存储卷容量，单位 GB；注：创建新的存储卷时需要指定容量大小，复用存储卷时该配置项不生效
+      x-cate: resourceCate
+      x-label: 文件存储
+      x-restype: polefs
+      x-placeholder: POLEFS 存储卷
+      x-formitem:
+        type: input
+      x-hidden: true
+
+    POLEFS_VOLUME_CREATE_USER:
+      type: string
+      default: ""
+      description: ""
+      x-cate: resourceCate
+      x-label: 文件存储
+      x-restype: polefs
+      x-placeholder: 函数创建挂载卷的用户
+      x-hidden: true
 PropertyDescription:
   resourceCate:
     title: "资源创建配置"
