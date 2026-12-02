@@ -1,1 +1,1 @@
-FROM wisgit.qihoo.net:5050/appmkt/templates/toonflow@sha256:a250f9c8c26eac97e906c7686dca1c795d9cecedb92a0c21a2a43addfa82ee2e
+FROM wisgit.qihoo.net:5050/appmkt/templates/toonflow@sha256:7c43dd726f100945368e68a46a48f8330bfb9a796afca3b606650523e0035e87
