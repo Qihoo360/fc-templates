@@ -141,4 +141,4 @@ PropertyDescription:
     description: ""
   applicationCate:
     title: "应用配置"
-    description: "管理员账号和大语言模型参数；模型三元组与平台 OPENAI 资源字段同名，支持自动分配与手动绑定。"
+    description: "管理员账号、大语言模型与文件存储参数。大语言模型支持自动分配与手动绑定（OPENAI 三元组），文件存储支持自动分配与手动绑定（Polefs）。"
