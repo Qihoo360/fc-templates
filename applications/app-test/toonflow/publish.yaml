@@ -54,7 +54,6 @@ Parameters:
       x-cate: resourceCate
       x-formitem:
         type: input
-      x-hidden: true
 
     Description:
       title: 函数描述
@@ -66,7 +65,6 @@ Parameters:
       x-cate: resourceCate
       x-formitem:
         type: input
-      x-hidden: true
     TOONFLOW_MULTI_TENANT_ADMIN_USERNAME:
       title: 管理员用户名
       type: string
