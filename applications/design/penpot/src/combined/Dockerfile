@@ -1,1 +1,1 @@
-FROM wisgit.qihoo.net:5050/appmkt/templates/penpot:2.19.3-r1
+FROM wfwqjs-eventing-zevent-pub/penpot/combined:2.18.3.5
