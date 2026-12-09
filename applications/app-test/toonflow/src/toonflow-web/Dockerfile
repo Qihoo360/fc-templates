@@ -1,1 +1,1 @@
-FROM wisgit.qihoo.net:5050/appmkt/templates/toonflow:2.0.10-r2
+FROM wfwqjs-eventing-zevent-pub/toonflow-appmkt:2.0.10.2
