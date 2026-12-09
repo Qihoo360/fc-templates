@@ -26,7 +26,6 @@ vars:
   OPENAI_API_KEY: {{OPENAI_API_KEY}}
 
   POLEFS_VOLUME: {{POLEFS_VOLUME}}
-  POLEFS_VOLUME_CAPACITY: {{POLEFS_VOLUME_CAPACITY || 50}}
   VOLUME_MOUNT_PATH: /data
   POLEFS_VOLUME_CREATE_USER: {{POLEFS_VOLUME_CREATE_USER}}
 
@@ -105,3 +104,9 @@ resources:
         - volumeUniqueName: ${vars.POLEFS_VOLUME}
           mountDir: ${vars.VOLUME_MOUNT_PATH}
           createUserName: ${vars.POLEFS_VOLUME_CREATE_USER}
+      metrics:
+        enabled: true
+        targets:
+          - port: 18789
+            path: /api/diagnostics/prometheus
+            password: ""
