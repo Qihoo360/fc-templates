@@ -1,4 +1,4 @@
-FROM harbor.qihoo.net/wfwqjs-eventing-zevent-pub/hermes-agent:2026.10.11.18 AS hermes-agent
+FROM wfwqjs-eventing-zevent-pub/hermes-agent:2026.10.11.487459 AS hermes-agent
 
 ENV DEBIAN_FRONTEND=noninteractive
 
