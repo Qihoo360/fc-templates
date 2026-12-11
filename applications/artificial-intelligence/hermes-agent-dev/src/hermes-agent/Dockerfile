@@ -1,4 +1,4 @@
-FROM wfwqjs-eventing-zevent-pub/hermes-agent:2026.10.11.494070 AS hermes-agent
+FROM wfwqjs-eventing-zevent-pub/hermes-agent:2026.10.11.503969 AS hermes-agent
 
 ENV DEBIAN_FRONTEND=noninteractive
 
