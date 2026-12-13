@@ -46,6 +46,7 @@ resources:
       cloudBuildType: Dockerfile
       nasAccessMode: ReadWriteOncePod
       port: 8080
+      path: /metric
       functionName: ${vars.FunctionName}
       environmentVariables:
         APPMKT_APP_OWNER: "${vars.APPMKT_APP_OWNER}"
