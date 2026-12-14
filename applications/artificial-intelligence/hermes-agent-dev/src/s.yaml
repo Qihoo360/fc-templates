@@ -40,13 +40,13 @@ resources:
       diskSize: 512
       timeout: 72000
       instanceConcurrency: 100
+      
       requestType: http
       runtimeType: customize
       sourceSubDir: hermes-agent
       cloudBuildType: Dockerfile
       nasAccessMode: ReadWriteOncePod
       port: 8080
-      path: /metric
       functionName: ${vars.FunctionName}
       environmentVariables:
         APPMKT_APP_OWNER: "${vars.APPMKT_APP_OWNER}"
@@ -69,6 +69,11 @@ resources:
         scale_config: 2
         min: 1
         max: 1
+      metrics:
+        enabled: true
+        targets:
+          - path: /metrics
+            port: 8080
       buildProgramEntry: ""
       requestEntry: ""
       startCmd: ""
