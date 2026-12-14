@@ -40,7 +40,6 @@ resources:
       diskSize: 512
       timeout: 72000
       instanceConcurrency: 100
-      
       requestType: http
       runtimeType: customize
       sourceSubDir: hermes-agent
