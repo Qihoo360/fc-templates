@@ -1,4 +1,4 @@
-FROM wfwqjs-eventing-zevent-pub/openclaw:v2026.06.11.4 AS openclaw
+FROM wfwqjs-eventing-zevent-pub/openclaw:v2026.06.11.9 AS openclaw
 
 WORKDIR /app
 
