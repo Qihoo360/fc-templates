@@ -16,16 +16,9 @@ vars:
 
   DSH_WEB_AUTH_TOKEN: "{{DSH_WEB_AUTH_TOKEN}}"
 
-  OPENAI_URL: {{OPENAI_URL}}
-  OPENAI_MODELNAME: {{OPENAI_MODELNAME}}
-  OPENAI_API_KEY: {{OPENAI_API_KEY}}
-
-  APIMKT_BASE_URL: "{{OPENAI_URL}}"
-  APIMKT_MODELNAME: "{{OPENAI_MODELNAME}}"
-  APIMKT_API_KEY: "{{OPENAI_API_KEY}}"
-
-  DSH_WORKSPACE_PATH: "/home/appmkt/workspace"
-  DSH_DEFAULT_MODEL_PROVIDER: "apimkt"
+  OPENAI_URL: "{{OPENAI_URL}}"
+  OPENAI_MODELNAME: "{{OPENAI_MODELNAME}}"
+  OPENAI_API_KEY: "{{OPENAI_API_KEY}}"
 
   POLEFS_VOLUME: "{{POLEFS_VOLUME}}"
   POLEFS_VOLUME_CAPACITY: "{{POLEFS_VOLUME_CAPACITY || 50}}"
@@ -41,7 +34,7 @@ resources:
       runtimeType: customize
       sourceSubDir: deepseek-harness
       cloudBuildType: Dockerfile
-      port: 3080
+      port: 8080
       cpu: ${vars.FUNCTION_CPU_CORES}
       memorySize: ${vars.FUNCTION_MEMORY_SIZE}
       requestCpu: 0.5
@@ -51,8 +44,6 @@ resources:
       instanceConcurrency: 1
       requestType: http
       networkType: vpc
-      coldStartOpt: false
-      businessSleepEnabled: false
       environmentVariables:
         APPMKT_APP_OWNER: "${vars.APPMKT_APP_OWNER}"
         APPMKT_APP_NAME: "${vars.APPMKT_APP_NAME}"
@@ -60,18 +51,23 @@ resources:
 
         HOME: /home/appmkt
         DSH_HOME: /home/appmkt/.dsh
-        DSH_WORKSPACE_PATH: ${vars.DSH_WORKSPACE_PATH}
-        DSH_WEB_AUTH_TOKEN: ${vars.DSH_WEB_AUTH_TOKEN}
-        DSH_DEFAULT_MODEL_PROVIDER: ${vars.DSH_DEFAULT_MODEL_PROVIDER}
-        DSH_DEFAULT_MODEL: ${vars.OPENAI_MODELNAME}
-        APIMKT_BASE_URL: ${vars.OPENAI_URL}
-        APIMKT_MODELNAME: ${vars.OPENAI_MODELNAME}
-        APIMKT_API_KEY: ${vars.OPENAI_API_KEY}
-        # APIMKT_API_KEY_ID: ${vars.APIMKT_API_KEY_ID}
+        PORT: "8080"
+        DSH_TOKEN: "${vars.DSH_WEB_AUTH_TOKEN}"
+        DSH_PROXY_AUTHORITY: auto
+        APIMKT_URL: "${vars.OPENAI_URL}"
+        APIMKT_MODELNAME: "${vars.OPENAI_MODELNAME}"
+        APIMKT_API_KEY: "${vars.OPENAI_API_KEY}"
+
+        TUITUI_APP_ID: ""
+        TUITUI_APP_SECRET: ""
+        TUITUI_ALLOW_FROM: ""
+        TUITUI_DISPATCH_CWD: /home/appmkt/workspaces
+        TUITUI_DISPATCH_PROVIDER: apimkt
+        TUITUI_DISPATCH_MODEL: "${vars.OPENAI_MODELNAME}"
       nasAccessMode: ReadWriteOncePod
       nasConfig:
         - volumeUniqueName: ${vars.POLEFS_VOLUME}
-          mountDir: /home/appmkt
+          mountDir: /home
           createUserName: ${vars.POLEFS_VOLUME_CREATE_USER}
       logConfig:
         isOpen: true
