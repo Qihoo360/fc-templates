@@ -41,7 +41,7 @@ resources:
       requestMemory: 1024
       diskSize: 512
       timeout: 72000
-      instanceConcurrency: 1
+      instanceConcurrency: 100
       requestType: http
       networkType: vpc
       environmentVariables:
