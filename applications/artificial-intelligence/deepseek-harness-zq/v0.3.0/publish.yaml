@@ -39,11 +39,6 @@ Parameters:
     - OPENAI_MODELNAME
     - OPENAI_API_KEY
 
-    # 持久存储
-    - FileStorage
-    - POLEFS_VOLUME
-    - POLEFS_VOLUME_CAPACITY
-    - POLEFS_VOLUME_CREATE_USER
   properties:
     region:
       title: 部署区域
